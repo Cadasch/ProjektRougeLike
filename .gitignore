@@ -1,0 +1,13 @@
+Plaintext
+
+# Godot-Spezifisch
+.godot/
+*.translation
+
+# Blender-Spezifisch
+*.blend1
+*.blend2
+
+# Backend-Spezifisch (für später)
+node_modules/
+.env
