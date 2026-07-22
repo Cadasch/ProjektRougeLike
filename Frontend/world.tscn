@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://bylmf4auxidc8"]
 
 [ext_resource type="PackedScene" uid="uid://bjhoyvtdjeeu4" path="res://Frontend/enemy.glb" id="1_fj7yv"]
+[ext_resource type="Script" uid="uid://bcoghbv1xvdlu" path="res://Frontend/camera_3d.gd" id="2_iv1gh"]
 [ext_resource type="PackedScene" uid="uid://c26gmx6bhgdnt" path="res://Frontend/char.glb" id="2_tlwt5"]
 [ext_resource type="Script" uid="uid://dwvmxjb07w0bt" path="res://Frontend/player.gd" id="2_trgcb"]
 
@@ -116,9 +117,10 @@ transform = Transform3D(0.8972584, -0.31219178, 0.31219178, 0, 0.70710677, 0.707
 shadow_enabled = true
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=253398270]
-transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 15, 15)
+transform = Transform3D(1, 0, 0, 0, 0.9063077, 0.42261824, 0, -0.42261824, 0.9063077, 0, 10, 10)
 current = true
 fov = 70.0
+script = ExtResource("2_iv1gh")
 
 [node name="Player" type="CharacterBody3D" parent="." unique_id=1985913892]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.242702, 0)
