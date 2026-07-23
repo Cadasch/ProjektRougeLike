@@ -1,10 +1,8 @@
 [gd_scene format=4 uid="uid://bylmf4auxidc8"]
 
 [ext_resource type="PackedScene" uid="uid://bjhoyvtdjeeu4" path="res://Frontend/enemy.glb" id="1_fj7yv"]
-[ext_resource type="Script" uid="uid://bcoghbv1xvdlu" path="res://Frontend/camera_3d.gd" id="2_iv1gh"]
 [ext_resource type="PackedScene" uid="uid://c26gmx6bhgdnt" path="res://Frontend/char.glb" id="2_tlwt5"]
 [ext_resource type="Script" uid="uid://dwvmxjb07w0bt" path="res://Frontend/player.gd" id="2_trgcb"]
-[ext_resource type="Script" uid="uid://bbwhkienukh0k" path="res://Frontend/ui.gd" id="5_2gr1o"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_trgcb"]
 
@@ -117,13 +115,6 @@ material_override = SubResource("StandardMaterial3D_aqk2v")
 transform = Transform3D(0.8972584, -0.31219178, 0.31219178, 0, 0.70710677, 0.70710677, -0.44150585, -0.63445747, 0.63445747, -520.15204, 447.28488, 223.24957)
 shadow_enabled = true
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=253398270 node_paths=PackedStringArray("target")]
-transform = Transform3D(1, 0, 0, 0, 0.9063077, 0.42261824, 0, -0.42261824, 0.9063077, 0, 10, 10)
-current = true
-fov = 70.0
-script = ExtResource("2_iv1gh")
-target = NodePath("../Player")
-
 [node name="Player" type="CharacterBody3D" parent="." unique_id=1985913892]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.242702, 0)
 script = ExtResource("2_trgcb")
@@ -141,14 +132,24 @@ mesh = SubResource("ArrayMesh_dwbse")
 surface_material_override/0 = SubResource("StandardMaterial3D_pkg7o")
 surface_material_override/1 = SubResource("StandardMaterial3D_uo7o3")
 
-[node name="UI" type="CanvasLayer" parent="." unique_id=1283517019]
-script = ExtResource("5_2gr1o")
+[node name="SpringArm3D" type="SpringArm3D" parent="Player" unique_id=1946027462]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+spring_length = 10.0
 
-[node name="Crosshair" type="ColorRect" parent="UI" unique_id=206363113]
-custom_minimum_size = Vector2(8, 8)
-offset_right = 40.0
-offset_bottom = 40.0
-color = Color(0, 0, 1, 1)
+[node name="Camera3D" type="Camera3D" parent="Player/SpringArm3D" unique_id=253398270]
+current = true
+fov = 70.0
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1283517019]
+
+[node name="HUD" type="Control" parent="UI" unique_id=1348264171]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
 [editable path="Boden/enemy"]
 [editable path="Player/char"]
