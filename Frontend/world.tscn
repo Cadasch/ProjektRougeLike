@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://bjhoyvtdjeeu4" path="res://Frontend/enemy.glb" id="1_fj7yv"]
 [ext_resource type="PackedScene" uid="uid://c26gmx6bhgdnt" path="res://Frontend/char.glb" id="2_tlwt5"]
 [ext_resource type="Script" uid="uid://dwvmxjb07w0bt" path="res://Frontend/player.gd" id="2_trgcb"]
+[ext_resource type="PackedScene" uid="uid://btqjhxkgkvr8j" path="res://Frontend/item_pickup.tscn" id="4_iv1gh"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_trgcb"]
 
@@ -101,7 +102,7 @@ shape = SubResource("WorldBoundaryShape3D_61kew")
 debug_color = Color(0.5305159, 0.54323405, 0.5152988, 0.41960785)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Boden" unique_id=2119627109]
-transform = Transform3D(30, 0, 0, 0, 1, 0, 0, 0, 30, 0, 0, 0)
+transform = Transform3D(30.000002, 0, 0, 0, 1, 0, 0, 0, 30.000002, 0, 0, 0)
 material_override = SubResource("StandardMaterial3D_778o4")
 mesh = SubResource("PlaneMesh_vfevy")
 
@@ -132,6 +133,9 @@ mesh = SubResource("ArrayMesh_dwbse")
 surface_material_override/0 = SubResource("StandardMaterial3D_pkg7o")
 surface_material_override/1 = SubResource("StandardMaterial3D_uo7o3")
 
+[node name="HandSocket" type="Marker3D" parent="Player/char" unique_id=780340353]
+transform = Transform3D(0.9985665, 0, -0.05352507, 0, 1, 0, 0.05352507, 0, 0.9985665, -5.7291896e-08, -0.69513917, 1.3106858)
+
 [node name="SpringArm3D" type="SpringArm3D" parent="Player" unique_id=1946027462]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
 spring_length = 10.0
@@ -139,6 +143,9 @@ spring_length = 10.0
 [node name="Camera3D" type="Camera3D" parent="Player/SpringArm3D" unique_id=253398270]
 current = true
 fov = 70.0
+
+[node name="ItemPickup" parent="." unique_id=1069693808 instance=ExtResource("4_iv1gh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.975639, 0, -26.64771)
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1283517019]
 
