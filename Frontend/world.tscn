@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://c26gmx6bhgdnt" path="res://Frontend/char.glb" id="2_tlwt5"]
 [ext_resource type="Script" uid="uid://dwvmxjb07w0bt" path="res://Frontend/player.gd" id="2_trgcb"]
 [ext_resource type="PackedScene" uid="uid://btqjhxkgkvr8j" path="res://Frontend/item_pickup.tscn" id="4_iv1gh"]
+[ext_resource type="PackedScene" uid="uid://c75tavav8jn7s" path="res://Assets/waffen/Weapon.glb" id="5_2gr1o"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_trgcb"]
 
@@ -145,7 +146,7 @@ current = true
 fov = 70.0
 
 [node name="ItemPickup" parent="." unique_id=1069693808 instance=ExtResource("4_iv1gh")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.975639, 0, -26.64771)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6899915, 0, -8.087357)
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1283517019]
 
@@ -157,6 +158,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+
+[node name="Weapon" parent="." unique_id=226826773 instance=ExtResource("5_2gr1o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7215176, 0, -4.9726563)
 
 [editable path="Boden/enemy"]
 [editable path="Player/char"]

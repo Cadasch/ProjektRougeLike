@@ -11,5 +11,5 @@ script = ExtResource("1_75b43")
 [node name="Weapon" parent="." unique_id=226826773 instance=ExtResource("2_ccwgk")]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=480690746]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)
 shape = SubResource("SphereShape3D_vfevy")
